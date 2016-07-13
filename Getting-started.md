@@ -49,6 +49,16 @@ Example if your "ApplicationUser" inherits from "AuthenticatorUser":
 ```
 **Note**: call "AddAuthenticatorEntityFrameworkStore" and "AddAuthenticator" always after "AddEntityFrameworkStores", because it is replacing the default [UserStore](https://docs.asp.net/projects/api/en/latest/autoapi/Microsoft/AspNetCore/Identity/EntityFrameworkCore/UserStore/index.html) and [UserManager](https://docs.asp.net/projects/api/en/latest/autoapi/Microsoft/AspNetCore/Identity/UserManager-TUser/index.html).
 
+## Use in you Controller
+
+Replace the base [UserManager](https://docs.asp.net/projects/api/en/latest/autoapi/Microsoft/AspNetCore/Identity/UserManager-TUser/index.html) with "AuthenticatorUserManager", it will give you 5 additional methods to deal with managing user's authenticator.
+
+* "GetAuthenticatorEnabledAsync": Checks is the user has an authenticator enabled on his account.
+* "GetAuthenticatorParamsAsync": Gets the authenticator parameters for this user.
+* "EnableAuthenticatorAsync": Enables the given authenticator for this user (throws if the user already has an authenticator enabled).
+* "DisableAuthenticatorAsync": Disables the current authenticator for this user.
+* "CreateAuthenticatorAsync": Generate a new authenticator (throws if the user already has an authenticator enabled).
+
 ## Examples
 * [https://github.com/PaulMiami/Authenticator/tree/master/sample/TestWebApp](https://github.com/PaulMiami/Authenticator/tree/master/sample/TestWebApp) for a simple example of the core library .
 * [https://github.com/PaulMiami/Authenticator/tree/develop/sample/TestWebAppIdentity](https://github.com/PaulMiami/Authenticator/tree/develop/sample/TestWebAppIdentity) for an example with [Identity](https://docs.asp.net/en/latest/security/authentication/identity.html) using EntityFramework.
