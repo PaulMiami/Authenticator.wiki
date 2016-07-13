@@ -49,7 +49,7 @@ Example if your "ApplicationUser" inherits from "AuthenticatorUser":
 ```
 **Note**: call "AddAuthenticatorEntityFrameworkStore" and "AddAuthenticator" always after "AddEntityFrameworkStores", because it is replacing the default [UserStore](https://docs.asp.net/projects/api/en/latest/autoapi/Microsoft/AspNetCore/Identity/EntityFrameworkCore/UserStore/index.html) and [UserManager](https://docs.asp.net/projects/api/en/latest/autoapi/Microsoft/AspNetCore/Identity/UserManager-TUser/index.html).
 
-## Use in you Controller
+## Use in your Controller
 
 Replace the base [UserManager](https://docs.asp.net/projects/api/en/latest/autoapi/Microsoft/AspNetCore/Identity/UserManager-TUser/index.html) with "AuthenticatorUserManager", it will give you 5 additional methods to deal with managing user's authenticator.
 
